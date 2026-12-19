@@ -84,10 +84,8 @@
   function syncThemeLabel() {
     var dark = root.getAttribute('data-theme') === 'dark';
     themeBtn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-    var m = document.querySelectorAll('meta[name="theme-color"]');
-    for (var i = 0; i < m.length; i++) m[i].removeAttribute('media');
-    if (m[0]) m[0].setAttribute('content', dark ? '#0a0f1d' : '#f6f8fc');
-    if (m[1]) m[1].parentNode.removeChild(m[1]);
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', dark ? '#0a0f1d' : '#f6f8fc');
   }
   themeBtn.addEventListener('click', function () {
     var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
@@ -237,7 +235,7 @@
   document.querySelectorAll('.copy').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var text = btn.getAttribute('data-copy');
-      function ok() { var old = btn.textContent; btn.textContent = 'Copied ✓'; btn.classList.add('done'); setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1600); }
+      function ok() { var cl = btn.querySelector('.cl'); cl.textContent = 'Copied'; btn.classList.add('done'); setTimeout(function () { cl.textContent = 'Copy'; btn.classList.remove('done'); }, 1600); }
       function fallback() {
         var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
         document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
