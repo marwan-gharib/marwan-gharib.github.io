@@ -46,6 +46,7 @@
   var lb = document.getElementById('lightbox'), lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap');
   var lastFocus = null;
   function setLb(i) {
+    lb.classList.toggle('single', lbList.length < 2);
     lbIndex = (i + lbList.length) % lbList.length;
     lbImg.src = lbList[lbIndex].src; lbImg.alt = lbList[lbIndex].cap; lbCap.textContent = lbList[lbIndex].cap + '  ·  ' + (lbIndex + 1) + ' / ' + lbList.length;
   }
